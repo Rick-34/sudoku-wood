@@ -19,6 +19,16 @@ GitHub Pages：Settings → Pages → Source 選 `Deploy from a branch`，Branch
 ## 更新版本
 修改 `index.html` 後，請把 `sw.js` 的 `CACHE` 版本號 +1（例如 `sudoku-wood-v2`），手機才會抓到新版。
 
+## 協作與開發
+
+本專案由 Rick 與 AI 代理（Claude、Codex）協作改善，規則見 [AGENTS.md](AGENTS.md)：任務以 Issue 開立，AI 開分支提 PR、由另一個 AI 交叉審查，最後由 Rick 合併。
+
+```bash
+npm ci
+npx playwright install --with-deps chromium
+npm test   # 冒煙測試：桌機／iPad／手機
+```
+
 ## 授權
 
 [MIT License](LICENSE)
