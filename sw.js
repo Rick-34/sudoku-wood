@@ -1,5 +1,5 @@
 // 數獨 Pro 離線快取：App 殼層預先快取，Google Fonts 執行時快取
-const CACHE = 'sudoku-wood-v1';
+const CACHE = 'sudoku-wood-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon-180.png'];
 
