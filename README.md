@@ -1,0 +1,16 @@
+# 數獨 Pro 木質版
+
+手機友善的 9×9 數獨，純前端單頁，可「加入主畫面」並離線遊玩。
+
+- 三種難度、唯一解出題、筆記模式、復原、提示、檢查錯誤
+- 進度自動儲存在各自裝置的瀏覽器（不同手機互不影響）
+
+## 部署
+GitHub Pages：Settings → Pages → Source 選 `Deploy from a branch`，Branch 選 `main` / `(root)`。
+
+## 加入主畫面
+- iPhone（Safari）：分享 → 加入主畫面
+- Android（Chrome）：右上選單 → 加到主畫面 / 安裝應用程式
+
+## 更新版本
+修改 `index.html` 後，請把 `sw.js` 的 `CACHE` 版本號 +1（例如 `sudoku-wood-v2`），手機才會抓到新版。

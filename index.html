@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#5a3e2b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="數獨">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+  <title>數獨 Pro 木質版</title>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind v3.4（已預先編譯內嵌，不需 CDN） -->
+  <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,Noto Sans TC,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.right-0\.5{right:.125rem}.top-0{top:0}.top-0\.5{top:.125rem}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-3\.5{margin-bottom:.875rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mt-0\.5{margin-top:.125rem}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-3\.5{height:.875rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.min-h-\[52px\]{min-height:52px}.min-h-screen{min-height:100vh}.w-1\.5{width:.375rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-3\.5{width:.875rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.max-w-5xl{max-width:64rem}.max-w-\[500px\]{max-width:500px}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.grid-cols-9{grid-template-columns:repeat(9,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.overflow-hidden{overflow:hidden}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-indigo-500{--tw-border-opacity:1;border-color:rgb(93 133 69/var(--tw-border-opacity,1))}.border-indigo-900\/50{border-color:rgba(37,54,30,.5)}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 213 193/var(--tw-border-opacity,1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(230 236 216/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(107 142 78/var(--tw-bg-opacity,1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(223 233 211/var(--tw-bg-opacity,1))}.bg-indigo-200\/75{background-color:hsla(89,33%,76%,.75)}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(241 245 236/var(--tw-bg-opacity,1))}.bg-indigo-50\/80{background-color:hsla(87,31%,94%,.8)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(74 109 55/var(--tw-bg-opacity,1))}.bg-indigo-900\/40{background-color:rgba(37,54,30,.4)}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(246 220 210/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(181 69 44/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(239 230 216/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 213 193/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(247 241 232/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(61 49 40/var(--tw-bg-opacity,1))}.bg-slate-900\/40{background-color:rgba(42,33,27,.4)}.bg-slate-900\/50{background-color:rgba(42,33,27,.5)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 250 242/var(--tw-bg-opacity,1))}.bg-white\/95{background-color:rgba(255,250,242,.95)}.p-0\.5{padding:.125rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.pb-6{padding-bottom:1.5rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.leading-none{line-height:1}.leading-tight{line-height:1.25}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(86 118 61/var(--tw-text-opacity,1))}.text-indigo-100{--tw-text-opacity:1;color:rgb(223 233 211/var(--tw-text-opacity,1))}.text-indigo-50{--tw-text-opacity:1;color:rgb(241 245 236/var(--tw-text-opacity,1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(74 109 55/var(--tw-text-opacity,1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(59 87 45/var(--tw-text-opacity,1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(47 69 37/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(181 69 44/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(147 53 31/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(168 149 122/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(133 114 91/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(106 89 71/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(81 67 54/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(61 49 40/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(42 33 27/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 250 242/var(--tw-text-opacity,1))}.opacity-0{opacity:0}.opacity-100{opacity:1}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.hover\:border-indigo-300:hover{--tw-border-opacity:1;border-color:rgb(159 189 132/var(--tw-border-opacity,1))}.hover\:bg-amber-50:hover{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.hover\:bg-indigo-50:hover{--tw-bg-opacity:1;background-color:rgb(241 245 236/var(--tw-bg-opacity,1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(59 87 45/var(--tw-bg-opacity,1))}.hover\:bg-rose-50:hover{--tw-bg-opacity:1;background-color:rgb(251 239 234/var(--tw-bg-opacity,1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(239 230 216/var(--tw-bg-opacity,1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 213 193/var(--tw-bg-opacity,1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 250 242/var(--tw-bg-opacity,1))}.hover\:text-amber-700:hover{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.hover\:text-indigo-600:hover{--tw-text-opacity:1;color:rgb(74 109 55/var(--tw-text-opacity,1))}.hover\:text-indigo-700:hover{--tw-text-opacity:1;color:rgb(59 87 45/var(--tw-text-opacity,1))}.hover\:text-rose-700:hover{--tw-text-opacity:1;color:rgb(147 53 31/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 250 242/var(--tw-text-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:bg-amber-100:active{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.active\:bg-indigo-100:active{--tw-bg-opacity:1;background-color:rgb(223 233 211/var(--tw-bg-opacity,1))}.active\:bg-indigo-200:active{--tw-bg-opacity:1;background-color:rgb(195 214 174/var(--tw-bg-opacity,1))}.active\:bg-rose-100:active{--tw-bg-opacity:1;background-color:rgb(246 220 210/var(--tw-bg-opacity,1))}.active\:bg-slate-200:active{--tw-bg-opacity:1;background-color:rgb(226 213 193/var(--tw-bg-opacity,1))}@media (min-width:640px){.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:py-2{padding-top:.5rem;padding-bottom:.5rem}.sm\:py-4{padding-top:1rem;padding-bottom:1rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}}@media (min-width:1024px){.lg\:static{position:static}.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:h-3\.5{height:.875rem}.lg\:h-9{height:2.25rem}.lg\:w-3\.5{width:.875rem}.lg\:max-w-none{max-width:none}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:gap-1\.5{gap:.375rem}.lg\:px-2\.5{padding-left:.625rem;padding-right:.625rem}}</style>
+  <style>
+    /* 木質系：胡桃木框 + 楓木盤面 + 淡木紋背景 */
+    :root { color-scheme: light; }
+    body {
+      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      background-color: #f1e6d4;
+      background-image:
+        repeating-linear-gradient(92deg, rgba(139,90,43,.035) 0 2px, transparent 2px 9px),
+        repeating-linear-gradient(88deg, rgba(111,69,32,.04) 0 1px, transparent 1px 23px);
+      overscroll-behavior-y: none;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    header { padding-top: env(safe-area-inset-top); }
+    button { touch-action: manipulation; }
+    .wood-header {
+      background: linear-gradient(180deg, #6f4520, #5a3e2b);
+      border-bottom: 1px solid #3f2614;
+    }
+    /* 標準 9x9 數獨棋盤與 3x3 深色粗框線 */
+    .sudoku-grid {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      grid-template-rows: repeat(9, minmax(0, 1fr));
+      aspect-ratio: 1 / 1;
+      border: 2.5px solid #4a3020;
+      background-color: #fffaf2;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      box-shadow: 0 0 0 5px #8b5a2b, 0 0 0 6px #5a3e2b, 0 10px 24px rgba(63,38,20,.28);
+    }
+    .sudoku-cell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid #dcc9ab; /* slate-300 */
+      border-bottom: 1px solid #dcc9ab;
+      cursor: pointer;
+      transition: background-color 0.1s ease, color 0.1s ease;
+    }
+    .sudoku-cell[data-col="2"],
+    .sudoku-cell[data-col="5"] {
+      border-right: 2.5px solid #4a3020;
+    }
+    .sudoku-cell[data-col="8"] {
+      border-right: none;
+    }
+    .sudoku-cell[data-row="2"],
+    .sudoku-cell[data-row="5"] {
+      border-bottom: 2.5px solid #4a3020;
+    }
+    .sudoku-cell[data-row="8"] {
+      border-bottom: none;
+    }
+    /* 筆記模式 3x3 小網格 */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      width: 100%;
+      height: 100%;
+      padding: 1px;
+    }
+    .note-num {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(8px, 1.8vw, 11px);
+      line-height: 1;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- 頂部導覽列（精簡高度） -->
+  <header class="wood-header sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+      <!-- 品牌標題 -->
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-md bg-indigo-100 text-indigo-800 flex items-center justify-center font-bold text-xs shadow-sm">
+          9×9
+        </div>
+        <h1 class="text-sm sm:text-base font-bold text-indigo-50 leading-tight">數獨 Pro</h1>
+      </div>
+
+      <!-- 難度切換與新局按鈕 -->
+      <div class="flex items-center gap-2">
+        <div class="flex items-center bg-indigo-900/40 p-0.5 rounded-lg border border-indigo-900/50">
+          <button id="diff-easy" onclick="requestNewGame('easy')"
+            class="px-2.5 py-1 text-xs font-semibold rounded-md transition-all">簡單</button>
+          <button id="diff-medium" onclick="requestNewGame('medium')"
+            class="px-2.5 py-1 text-xs font-semibold rounded-md transition-all">中等</button>
+          <button id="diff-hard" onclick="requestNewGame('hard')"
+            class="px-2.5 py-1 text-xs font-semibold rounded-md transition-all">困難</button>
+        </div>
+        <button onclick="requestNewGame(state.difficulty)"
+          class="bg-indigo-100 hover:bg-white active:bg-indigo-200 text-indigo-800 text-xs font-semibold px-3 py-1.5 rounded-lg shadow-sm transition-colors flex items-center gap-1">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          新局
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-3 sm:py-4 pb-6">
+
+    <!-- 狀態統計列：精簡高度 -->
+    <div class="bg-white rounded-lg border border-slate-200 px-3.5 py-1.5 mb-3.5 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+      <div class="flex items-center gap-4 text-xs">
+        <div class="flex items-center gap-1.5">
+          <span class="text-slate-500">時間</span>
+          <span id="timer-display" class="font-mono font-bold text-slate-800 text-sm">00:00</span>
+          <button onclick="togglePause()" title="暫停 / 繼續"
+            class="p-0.5 rounded text-slate-500 hover:bg-slate-100 hover:text-indigo-600 transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </button>
+        </div>
+        <div class="flex items-center gap-1">
+          <span class="text-slate-500">錯誤</span>
+          <span id="mistakes-display" class="font-bold text-rose-600">0</span>
+        </div>
+        <div class="flex items-center gap-1">
+          <span class="text-slate-500">剩餘</span>
+          <span id="remaining-display" class="font-bold text-indigo-600">0</span>
+        </div>
+      </div>
+
+      <div id="save-indicator" class="flex items-center gap-1.5 text-[11px] text-emerald-600 font-medium">
+        <span id="save-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+        <span id="save-text">已自動儲存</span>
+      </div>
+    </div>
+
+    <!-- 棋盤與操作面板 -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- 左側：9×9 數獨棋盤 -->
+      <div class="lg:col-span-7 flex flex-col items-center">
+        <div class="w-full max-w-[500px] relative">
+          <!-- 暫停遮罩 -->
+          <div id="pause-overlay" class="hidden absolute inset-0 z-20 bg-white/95 backdrop-blur-sm rounded-xl border-2 border-slate-200 flex flex-col items-center justify-center gap-4">
+            <div class="w-14 h-14 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6" />
+              </svg>
+            </div>
+            <p class="text-lg font-bold text-slate-800">遊戲已暫停</p>
+            <button onclick="togglePause()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-2 rounded-lg shadow-sm transition-colors">
+              繼續遊戲
+            </button>
+          </div>
+
+          <!-- 棋盤格網 -->
+          <div id="sudoku-board" class="sudoku-grid rounded-xl overflow-hidden shadow-sm">
+            <!-- JS 動態生成 81 格 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 右側：工具列與數字鍵盤 -->
+      <div class="lg:col-span-5 flex flex-col gap-3 w-full max-w-[500px] mx-auto lg:max-w-none">
+
+        <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm">
+          <!-- 數字鍵盤 1-9 -->
+          <div id="numpad" class="grid grid-cols-9 lg:grid-cols-3 gap-1.5 mb-3">
+            <!-- JS 動態產生 1-9 -->
+          </div>
+
+          <!-- 精簡型 6 大工具按鈕（高度約 34px，橫向圖示+文字） -->
+          <div class="grid grid-cols-6 lg:grid-cols-3 gap-1.5">
+            <button onclick="undo()" title="復原 (Ctrl+Z)"
+              class="h-14 lg:h-9 flex flex-col lg:flex-row items-center justify-center gap-0.5 lg:gap-1.5 px-1 lg:px-2.5 rounded-lg bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-200 text-slate-700 text-xs font-semibold transition-colors">
+              <svg class="w-5 h-5 lg:w-3.5 lg:h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
+              </svg>
+              <span>復原</span>
+            </button>
+
+            <button onclick="eraseCell()" title="清除 (Delete)"
+              class="h-14 lg:h-9 flex flex-col lg:flex-row items-center justify-center gap-0.5 lg:gap-1.5 px-1 lg:px-2.5 rounded-lg bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-200 text-slate-700 text-xs font-semibold transition-colors">
+              <svg class="w-5 h-5 lg:w-3.5 lg:h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+              <span>清除</span>
+            </button>
+
+            <button id="btn-note-mode" onclick="toggleNoteMode()" title="筆記模式 (N)"
+              class="h-14 lg:h-9 relative flex flex-col lg:flex-row items-center justify-center gap-0.5 lg:gap-1.5 px-1 lg:px-2.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition-colors">
+              <svg class="w-5 h-5 lg:w-3.5 lg:h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+              <span>筆記</span>
+              <span id="note-badge" class="absolute top-0.5 right-0.5 lg:static text-[9px] font-bold px-1 py-0.5 rounded bg-slate-200 text-slate-600 leading-tight">OFF</span>
+            </button>
+
+            <button onclick="giveHint()" title="填入選取格正確答案"
+              class="h-14 lg:h-9 flex flex-col lg:flex-row items-center justify-center gap-0.5 lg:gap-1.5 px-1 lg:px-2.5 rounded-lg bg-slate-50 hover:bg-indigo-50 active:bg-indigo-100 border border-slate-200 text-slate-700 hover:text-indigo-700 text-xs font-semibold transition-colors">
+              <svg class="w-5 h-5 lg:w-3.5 lg:h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+              </svg>
+              <span>提示</span>
+            </button>
+
+            <button onclick="checkErrors()" title="檢查目前盤面錯誤"
+              class="h-14 lg:h-9 flex flex-col lg:flex-row items-center justify-center gap-0.5 lg:gap-1.5 px-1 lg:px-2.5 rounded-lg bg-slate-50 hover:bg-rose-50 active:bg-rose-100 border border-slate-200 text-slate-700 hover:text-rose-700 text-xs font-semibold transition-colors">
+              <svg class="w-5 h-5 lg:w-3.5 lg:h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>檢查</span>
+            </button>
+
+            <button onclick="requestRestart()" title="重新開始目前題目"
+              class="h-14 lg:h-9 flex flex-col lg:flex-row items-center justify-center gap-0.5 lg:gap-1.5 px-1 lg:px-2.5 rounded-lg bg-slate-50 hover:bg-amber-50 active:bg-amber-100 border border-slate-200 text-slate-700 hover:text-amber-700 text-xs font-semibold transition-colors">
+              <svg class="w-5 h-5 lg:w-3.5 lg:h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>重置</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast 提示訊息 -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div id="toast-content" class="bg-slate-800 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-lg shadow-lg">
+      訊息
+    </div>
+  </div>
+
+  <!-- 確認對話框 -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl border border-slate-200 shadow-xl max-w-sm w-full p-5">
+      <h3 id="confirm-title" class="text-base font-bold text-slate-900 mb-2">確認操作</h3>
+      <p id="confirm-message" class="text-sm text-slate-600 mb-5">確定要繼續嗎？</p>
+      <div class="flex justify-end gap-2.5">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-lg transition-colors">
+          取消
+        </button>
+        <button id="confirm-ok-btn" class="px-4 py-2 text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg shadow-sm transition-colors">
+          確定
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 過關統計視窗 -->
+  <div id="victory-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-sm w-full p-6 text-center">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+        <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <h2 class="text-xl font-bold text-slate-900 mb-1">恭喜過關！</h2>
+      <p id="victory-difficulty" class="text-sm text-slate-500 mb-5">難度：中等</p>
+      <div class="grid grid-cols-2 gap-3 bg-slate-50 rounded-xl p-3.5 mb-5 border border-slate-200">
+        <div>
+          <div class="text-xs text-slate-500">總耗時</div>
+          <div id="victory-time" class="text-lg font-mono font-bold text-slate-800">00:00</div>
+        </div>
+        <div>
+          <div class="text-xs text-slate-500">錯誤次數</div>
+          <div id="victory-mistakes" class="text-lg font-bold text-rose-600">0</div>
+        </div>
+      </div>
+      <div class="flex gap-2.5">
+        <button onclick="document.getElementById('victory-modal').classList.add('hidden')"
+          class="flex-1 py-2.5 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors">
+          檢視盤面
+        </button>
+        <button onclick="document.getElementById('victory-modal').classList.add('hidden'); startNewGame(state.difficulty);"
+          class="flex-1 py-2.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm transition-colors">
+          開始新局
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 數獨 Pro｜標準 9×9 (v2 嚴格驗證版)
+     * 包含 Fisher-Yates 回溯終盤生成、完整盤面強制驗證、深拷貝隔離、唯一解挖空與防呆自動存檔
+     */
+
+    const STORAGE_KEY = 'sudoku_pro_9x9_v2';
+
+    let state = {
+      difficulty: 'medium', // 'easy' | 'medium' | 'hard'
+      solution: [],         // 9x9 唯讀完整解答
+      initialBoard: [],     // 9x9 唯讀初始題目 (0 表示空格)
+      board: [],            // 9x9 玩家目前作答盤面
+      notes: [],            // 9x9 候選數陣列
+      history: [],          // Undo 紀錄
+      selected: { r: 0, c: 0 },
+      noteMode: false,
+      mistakes: 0,
+      elapsedSeconds: 0,
+      isPaused: false,
+      isComplete: false,
+      errorHighlightCells: []
+    };
+
+    let timerInterval = null;
+    let toastTimeout = null;
+    let pendingConfirmAction = null;
+
+    /* =========================================================================
+       1. 核心演算法：嚴格合法性檢查、終盤強制驗證與深拷貝唯一解挖空
+       ========================================================================= */
+
+    function deepCopyGrid(grid) {
+      return grid.map(row => [...row]);
+    }
+
+    /**
+     * Fisher-Yates 洗牌演算法
+     */
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    /**
+     * 嚴格的合法性檢查：排除 (row, col) 本身，檢查整列、整行與所屬 3×3 宮格
+     */
+    function isValid(grid, row, col, num) {
+      if (num < 1 || num > 9) return false;
+      for (let c = 0; c < 9; c++) {
+        if (c !== col && grid[row][c] === num) return false;
+      }
+      for (let r = 0; r < 9; r++) {
+        if (r !== row && grid[r][col] === num) return false;
+      }
+      const br = Math.floor(row / 3) * 3;
+      const bc = Math.floor(col / 3) * 3;
+      for (let r = br; r < br + 3; r++) {
+        for (let c = bc; c < bc + 3; c++) {
+          if ((r !== row || c !== col) && grid[r][c] === num) return false;
+        }
+      }
+      return true;
+    }
+
+    /**
+     * 強制驗證完整 9×9 盤面：所有 9 列、9 行、9 個 3×3 宮格皆精確包含 {1..9}
+     */
+    function validateCompleteBoard(grid) {
+      if (!Array.isArray(grid) || grid.length !== 9) return false;
+
+      const isExactSet1To9 = (values) => {
+        if (values.length !== 9) return false;
+        const set = new Set(values);
+        if (set.size !== 9) return false;
+        for (let n = 1; n <= 9; n++) {
+          if (!set.has(n)) return false;
+        }
+        return true;
+      };
+
+      // 驗證 9 列
+      for (let r = 0; r < 9; r++) {
+        if (!Array.isArray(grid[r]) || !isExactSet1To9(grid[r])) return false;
+      }
+      // 驗證 9 行
+      for (let c = 0; c < 9; c++) {
+        const colVals = [];
+        for (let r = 0; r < 9; r++) colVals.push(grid[r][c]);
+        if (!isExactSet1To9(colVals)) return false;
+      }
+      // 驗證 9 個 3×3 宮格
+      for (let br = 0; br < 9; br += 3) {
+        for (let bc = 0; bc < 9; bc += 3) {
+          const boxVals = [];
+          for (let r = br; r < br + 3; r++) {
+            for (let c = bc; c < bc + 3; c++) {
+              boxVals.push(grid[r][c]);
+            }
+          }
+          if (!isExactSet1To9(boxVals)) return false;
+        }
+      }
+      return true;
+    }
+
+    /**
+     * 驗證初始題目盤面：所有非 0 格皆嚴格等於終盤且無任何衝突
+     */
+    function validateInitialBoard(initialGrid, solutionGrid) {
+      if (!Array.isArray(initialGrid) || initialGrid.length !== 9) return false;
+      for (let r = 0; r < 9; r++) {
+        if (!Array.isArray(initialGrid[r]) || initialGrid[r].length !== 9) return false;
+        for (let c = 0; c < 9; c++) {
+          const val = initialGrid[r][c];
+          if (val !== 0) {
+            if (val !== solutionGrid[r][c]) return false;
+            if (!isValid(initialGrid, r, c, val)) return false;
+          }
+        }
+      }
+      return true;
+    }
+
+    /**
+     * 使用 Fisher-Yates 洗牌的隨機回溯法生成 9×9 終盤，並強制通過 validateCompleteBoard
+     */
+    function generateSolvedBoard() {
+      let grid;
+      do {
+        grid = Array.from({ length: 9 }, () => Array(9).fill(0));
+        const solve = (pos) => {
+          if (pos === 81) return true;
+          const r = Math.floor(pos / 9);
+          const c = pos % 9;
+          const nums = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+          for (const num of nums) {
+            if (isValid(grid, r, c, num)) {
+              grid[r][c] = num;
+              if (solve(pos + 1)) return true;
+              grid[r][c] = 0;
+            }
+          }
+          return false;
+        };
+        solve(0);
+      } while (!validateCompleteBoard(grid));
+      return grid;
+    }
+
+    /**
+     * 計算盤面解的數量（最多計算至 limit=2 即提早終止，用於驗證唯一解）
+     */
+    function countSolutions(inputGrid, limit = 2) {
+      let count = 0;
+      const copy = deepCopyGrid(inputGrid);
+
+      function backtrack() {
+        let bestR = -1, bestC = -1, bestCandidates = null;
+        for (let r = 0; r < 9; r++) {
+          for (let c = 0; c < 9; c++) {
+            if (copy[r][c] === 0) {
+              const cands = [];
+              for (let n = 1; n <= 9; n++) {
+                if (isValid(copy, r, c, n)) cands.push(n);
+              }
+              if (cands.length === 0) return;
+              if (!bestCandidates || cands.length < bestCandidates.length) {
+                bestCandidates = cands;
+                bestR = r;
+                bestC = c;
+                if (cands.length === 1) break;
+              }
+            }
+          }
+          if (bestCandidates && bestCandidates.length === 1) break;
+        }
+
+        if (bestR === -1) {
+          count++;
+          return;
+        }
+
+        for (const num of bestCandidates) {
+          copy[bestR][bestC] = num;
+          backtrack();
+          if (count >= limit) return;
+          copy[bestR][bestC] = 0;
+        }
+      }
+
+      backtrack();
+      return count;
+    }
+
+    /**
+     * 依據難度挖空並嚴格確保唯一解與深拷貝隔離
+     * 簡單：38–42 提示數（挖 39–43 格）
+     * 中等：30–34 提示數（挖 47–51 格）
+     * 困難：24–27 提示數（挖 54–57 格）
+     */
+    function generateUniquePuzzle(difficulty) {
+      const rangeMap = {
+        easy: [39, 43],
+        medium: [47, 51],
+        hard: [54, 57]
+      };
+      const [minHoles, maxHoles] = rangeMap[difficulty] || rangeMap.medium;
+      const targetHoles = minHoles + Math.floor(Math.random() * (maxHoles - minHoles + 1));
+
+      let solution, puzzle;
+      do {
+        solution = generateSolvedBoard();
+        puzzle = deepCopyGrid(solution);
+        const positions = shuffle(Array.from({ length: 81 }, (_, i) => i));
+        let holes = 0;
+
+        for (const pos of positions) {
+          if (holes >= targetHoles) break;
+          const r = Math.floor(pos / 9);
+          const c = pos % 9;
+          const tempGrid = deepCopyGrid(puzzle);
+          tempGrid[r][c] = 0;
+
+          if (countSolutions(tempGrid, 2) === 1) {
+            puzzle[r][c] = 0;
+            holes++;
+          }
+        }
+      } while (!validateInitialBoard(puzzle, solution));
+
+      return {
+        solution: deepCopyGrid(solution),
+        initialBoard: deepCopyGrid(puzzle),
+        board: deepCopyGrid(puzzle),
+        notes: Array.from({ length: 9 }, () => Array.from({ length: 9 }, () => []))
+      };
+    }
+
+    /* =========================================================================
+       2. 遊戲初始化、重置與存檔管理
+       ========================================================================= */
+
+    function startNewGame(difficulty = state.difficulty) {
+      const generated = generateUniquePuzzle(difficulty);
+      state = {
+        difficulty,
+        solution: generated.solution,
+        initialBoard: generated.initialBoard,
+        board: generated.board,
+        notes: generated.notes,
+        history: [],
+        selected: { r: 0, c: 0 },
+        noteMode: false,
+        mistakes: 0,
+        elapsedSeconds: 0,
+        isPaused: false,
+        isComplete: false,
+        errorHighlightCells: []
+      };
+
+      // 自動選取第一個空格
+      outer: for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          if (state.initialBoard[r][c] === 0) {
+            state.selected = { r, c };
+            break outer;
+          }
+        }
+      }
+
+      saveState();
+      startTimer();
+      renderAll();
+      showToast(`已開啟新局（難度：${getDifficultyLabel(difficulty)}）`);
+    }
+
+    function restartCurrentPuzzle() {
+      state.board = deepCopyGrid(state.initialBoard);
+      state.notes = Array.from({ length: 9 }, () => Array.from({ length: 9 }, () => []));
+      state.history = [];
+      state.mistakes = 0;
+      state.elapsedSeconds = 0;
+      state.isPaused = false;
+      state.isComplete = false;
+      state.errorHighlightCells = [];
+      saveState();
+      startTimer();
+      renderAll();
+      showToast('已重新開始目前題目');
+    }
+
+    function saveState() {
+      try {
+        const toSave = {
+          ...state,
+          solution: deepCopyGrid(state.solution),
+          initialBoard: deepCopyGrid(state.initialBoard),
+          board: deepCopyGrid(state.board),
+          errorHighlightCells: []
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+        renderSaveIndicator(true);
+        return true;
+      } catch (e) {
+        console.warn('無法儲存進度:', e);
+        renderSaveIndicator(false);
+        return false;
+      }
+    }
+
+    let lastSaveOk = null;
+    function renderSaveIndicator(ok) {
+      if (ok === lastSaveOk) return;
+      lastSaveOk = ok;
+      const wrap = document.getElementById('save-indicator');
+      const dot = document.getElementById('save-dot');
+      const text = document.getElementById('save-text');
+      if (!wrap) return;
+      wrap.className = `flex items-center gap-1.5 text-[11px] font-medium ${ok ? 'text-emerald-600' : 'text-amber-600'}`;
+      dot.className = `w-1.5 h-1.5 rounded-full ${ok ? 'bg-emerald-500' : 'bg-amber-500'}`;
+      text.textContent = ok ? '已自動儲存' : '無法儲存（瀏覽器限制）';
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.board || !parsed.solution || !parsed.initialBoard) {
+          localStorage.removeItem(STORAGE_KEY);
+          return false;
+        }
+        // 啟動防呆驗證：確認存檔內的終盤與初始題目 100% 合法
+        if (
+          !validateCompleteBoard(parsed.solution) ||
+          !validateInitialBoard(parsed.initialBoard, parsed.solution)
+        ) {
+          localStorage.removeItem(STORAGE_KEY);
+          return false;
+        }
+        state = {
+          ...state,
+          ...parsed,
+          solution: deepCopyGrid(parsed.solution),
+          initialBoard: deepCopyGrid(parsed.initialBoard),
+          board: deepCopyGrid(parsed.board),
+          errorHighlightCells: []
+        };
+        return true;
+      } catch (e) {
+        localStorage.removeItem(STORAGE_KEY);
+        return false;
+      }
+    }
+
+    function getDifficultyLabel(diff) {
+      return { easy: '簡單', medium: '中等', hard: '困難' }[diff] || '中等';
+    }
+
+    /* =========================================================================
+       3. 衝突檢查與操作邏輯
+       ========================================================================= */
+
+    function hasConflictAt(r, c) {
+      const val = state.board[r][c];
+      if (val === 0) return false;
+      return !isValid(state.board, r, c, val);
+    }
+
+    function selectCell(r, c) {
+      if (state.isPaused) return;
+      state.selected = { r, c };
+      state.errorHighlightCells = [];
+      renderBoard();
+    }
+
+    function inputNumber(num) {
+      if (state.isPaused || state.isComplete) return;
+      const { r, c } = state.selected;
+
+      if (state.initialBoard[r][c] !== 0) {
+        showToast('此格為題目預設數字，無法修改');
+        return;
+      }
+
+      const prevVal = state.board[r][c];
+      const prevNotes = [...state.notes[r][c]];
+
+      if (state.noteMode) {
+        if (prevVal !== 0) state.board[r][c] = 0;
+        const idx = state.notes[r][c].indexOf(num);
+        if (idx >= 0) {
+          state.notes[r][c].splice(idx, 1);
+        } else {
+          state.notes[r][c].push(num);
+          state.notes[r][c].sort((a, b) => a - b);
+        }
+        state.history.push({
+          r, c, prevVal, prevNotes,
+          newVal: state.board[r][c],
+          newNotes: [...state.notes[r][c]]
+        });
+      } else {
+        if (prevVal === num) return;
+        state.board[r][c] = num;
+        state.notes[r][c] = [];
+        state.errorHighlightCells = [];
+
+        const entry = {
+          r, c, prevVal, prevNotes,
+          newVal: num,
+          newNotes: [],
+          sideEffects: []
+        };
+
+        if (num !== state.solution[r][c]) {
+          state.mistakes++;
+          try { navigator.vibrate && navigator.vibrate(60); } catch (e) {}
+        } else {
+          entry.sideEffects = cleanupRelatedNotes(r, c, num);
+        }
+        state.history.push(entry);
+      }
+
+      if (state.history.length > 150) state.history.shift();
+      checkWinCondition();
+      saveState();
+      renderAll();
+    }
+
+    /**
+     * 移除同列/同行/同宮的相同候選數，回傳被移除的 [{r, c, num}] 供 Undo 還原
+     */
+    function cleanupRelatedNotes(r, c, num) {
+      const removed = [];
+      const removeNote = (lr, lc) => {
+        const arr = state.notes[lr][lc];
+        const idx = arr.indexOf(num);
+        if (idx >= 0) {
+          arr.splice(idx, 1);
+          removed.push({ r: lr, c: lc, num });
+        }
+      };
+      for (let i = 0; i < 9; i++) {
+        removeNote(r, i);
+        removeNote(i, c);
+      }
+      const br = Math.floor(r / 3) * 3;
+      const bc = Math.floor(c / 3) * 3;
+      for (let i = 0; i < 3; i++) {
+        for (let j = 0; j < 3; j++) {
+          removeNote(br + i, bc + j);
+        }
+      }
+      return removed;
+    }
+
+    function eraseCell() {
+      if (state.isPaused || state.isComplete) return;
+      const { r, c } = state.selected;
+      if (state.initialBoard[r][c] !== 0) return;
+
+      const prevVal = state.board[r][c];
+      const prevNotes = [...state.notes[r][c]];
+      if (prevVal === 0 && prevNotes.length === 0) return;
+
+      state.board[r][c] = 0;
+      state.notes[r][c] = [];
+      state.history.push({ r, c, prevVal, prevNotes, newVal: 0, newNotes: [] });
+
+      saveState();
+      renderAll();
+    }
+
+    function undo() {
+      if (state.isPaused || state.isComplete) return;
+      if (state.history.length === 0) {
+        showToast('沒有可復原的操作');
+        return;
+      }
+      const last = state.history.pop();
+      state.selected = { r: last.r, c: last.c };
+      state.board[last.r][last.c] = last.prevVal;
+      state.notes[last.r][last.c] = [...last.prevNotes];
+      // 還原因填入正確數字而被連帶清除的周邊筆記
+      (last.sideEffects || []).forEach(({ r, c, num }) => {
+        const arr = state.notes[r][c];
+        if (state.board[r][c] === 0 && !arr.includes(num)) {
+          arr.push(num);
+          arr.sort((a, b) => a - b);
+        }
+      });
+      state.errorHighlightCells = [];
+      saveState();
+      renderAll();
+    }
+
+    function toggleNoteMode() {
+      state.noteMode = !state.noteMode;
+      renderNoteButton();
+      saveState();
+    }
+
+    function giveHint() {
+      if (state.isPaused || state.isComplete) return;
+      let target = null;
+      const { r, c } = state.selected;
+
+      if (state.initialBoard[r][c] === 0 && state.board[r][c] !== state.solution[r][c]) {
+        target = { r, c };
+      } else {
+        const candidates = [];
+        for (let lr = 0; lr < 9; lr++) {
+          for (let lc = 0; lc < 9; lc++) {
+            if (state.board[lr][lc] !== state.solution[lr][lc]) {
+              candidates.push({ r: lr, c: lc });
+            }
+          }
+        }
+        if (candidates.length > 0) {
+          target = candidates[Math.floor(Math.random() * candidates.length)];
+        }
+      }
+
+      if (!target) return;
+
+      const prevVal = state.board[target.r][target.c];
+      const prevNotes = [...state.notes[target.r][target.c]];
+      const correctVal = state.solution[target.r][target.c];
+
+      state.selected = { r: target.r, c: target.c };
+      state.board[target.r][target.c] = correctVal;
+      state.notes[target.r][target.c] = [];
+      const sideEffects = cleanupRelatedNotes(target.r, target.c, correctVal);
+      state.history.push({
+        r: target.r, c: target.c,
+        prevVal, prevNotes,
+        newVal: correctVal, newNotes: [],
+        sideEffects
+      });
+      checkWinCondition();
+      saveState();
+      renderAll();
+      showToast(`提示：已在第 ${target.r + 1} 列、第 ${target.c + 1} 行填入 ${correctVal}`);
+    }
+
+    function checkErrors() {
+      if (state.isPaused || state.isComplete) return;
+      const wrongCells = [];
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          const val = state.board[r][c];
+          if (val !== 0 && val !== state.solution[r][c]) {
+            wrongCells.push(`${r}-${c}`);
+          }
+        }
+      }
+      state.errorHighlightCells = wrongCells;
+      renderBoard();
+      if (wrongCells.length === 0) {
+        showToast('太棒了！目前填入的數字全部正確');
+      } else {
+        showToast(`發現 ${wrongCells.length} 處錯誤（已用紅底標示）`);
+      }
+    }
+
+    function checkWinCondition() {
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          if (state.board[r][c] === 0) return false;
+        }
+      }
+      if (!validateCompleteBoard(state.board)) return false;
+
+      state.isComplete = true;
+      stopTimer();
+      document.getElementById('victory-difficulty').textContent = `難度：${getDifficultyLabel(state.difficulty)}`;
+      document.getElementById('victory-time').textContent = formatTime(state.elapsedSeconds);
+      document.getElementById('victory-mistakes').textContent = state.mistakes;
+      document.getElementById('victory-modal').classList.remove('hidden');
+      return true;
+    }
+
+    /* =========================================================================
+       4. 計時器與對話框
+       ========================================================================= */
+
+    function startTimer() {
+      stopTimer();
+      timerInterval = setInterval(() => {
+        if (!state.isPaused && !state.isComplete) {
+          state.elapsedSeconds++;
+          document.getElementById('timer-display').textContent = formatTime(state.elapsedSeconds);
+          if (state.elapsedSeconds % 5 === 0) saveState();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    function togglePause() {
+      if (state.isComplete) return;
+      state.isPaused = !state.isPaused;
+      document.getElementById('pause-overlay').classList.toggle('hidden', !state.isPaused);
+      saveState();
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-content').textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      pendingConfirmAction = onConfirm;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      pendingConfirmAction = null;
+    }
+
+    document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+      const action = pendingConfirmAction;
+      document.getElementById('confirm-modal').classList.add('hidden');
+      pendingConfirmAction = null;
+      if (action) action();
+    });
+
+    function requestNewGame(newDiff) {
+      if (state.history.length > 0 && !state.isComplete) {
+        openConfirmModal(
+          `開啟新局（${getDifficultyLabel(newDiff)}）？`,
+          '目前的遊戲進度將會被覆蓋，確定要開啟全新題目嗎？',
+          () => startNewGame(newDiff)
+        );
+      } else {
+        startNewGame(newDiff);
+      }
+    }
+
+    function requestRestart() {
+      if (state.history.length === 0 && state.elapsedSeconds === 0) return;
+      openConfirmModal(
+        '重新開始目前題目？',
+        '將清除您填入的所有數字與筆記，計時器也將歸零。',
+        () => restartCurrentPuzzle()
+      );
+    }
+
+    /* =========================================================================
+       5. UI 渲染
+       ========================================================================= */
+
+    function renderAll() {
+      renderHeader();
+      renderStatus();
+      renderBoard();
+      renderNoteButton();
+      renderNumpad();
+    }
+
+    function renderHeader() {
+      ['easy', 'medium', 'hard'].forEach(d => {
+        const btn = document.getElementById(`diff-${d}`);
+        if (state.difficulty === d) {
+          btn.className = 'px-2.5 py-1 text-xs font-semibold rounded-md bg-indigo-50 text-indigo-800 shadow-sm transition-all';
+        } else {
+          btn.className = 'px-2.5 py-1 text-xs font-semibold rounded-md text-indigo-100 hover:text-white transition-all';
+        }
+      });
+      document.getElementById('pause-overlay').classList.toggle('hidden', !state.isPaused);
+    }
+
+    function renderStatus() {
+      document.getElementById('timer-display').textContent = formatTime(state.elapsedSeconds);
+      document.getElementById('mistakes-display').textContent = state.mistakes;
+      let empty = 0;
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          if (state.board[r][c] === 0) empty++;
+        }
+      }
+      document.getElementById('remaining-display').textContent = empty;
+    }
+
+    function renderBoard() {
+      const boardEl = document.getElementById('sudoku-board');
+      boardEl.innerHTML = '';
+
+      const { r: selR, c: selC } = state.selected;
+      const selVal = state.board[selR][selC];
+      const selBoxR = Math.floor(selR / 3);
+      const selBoxC = Math.floor(selC / 3);
+
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          const val = state.board[r][c];
+          const isInit = state.initialBoard[r][c] !== 0;
+          const isSelected = r === selR && c === selC;
+          const isRelated = r === selR || c === selC || (Math.floor(r / 3) === selBoxR && Math.floor(c / 3) === selBoxC);
+          const isSameNum = selVal !== 0 && val === selVal;
+          const isConflict = hasConflictAt(r, c);
+          const isErrorChecked = state.errorHighlightCells.includes(`${r}-${c}`);
+
+          let bgClass = 'bg-white';
+          let textClass = isInit ? 'text-slate-900 font-bold' : 'text-indigo-600 font-semibold';
+
+          if (isSelected) {
+            bgClass = isConflict ? 'bg-rose-600' : 'bg-indigo-600';
+            textClass = 'text-white font-bold';
+          } else if (isConflict || isErrorChecked) {
+            bgClass = 'bg-rose-100';
+            textClass = 'text-rose-700 font-bold';
+          } else if (isSameNum) {
+            bgClass = 'bg-indigo-200/75';
+          } else if (isRelated) {
+            bgClass = 'bg-indigo-50/80';
+          }
+
+          const cell = document.createElement('div');
+          cell.className = `sudoku-cell ${bgClass} ${textClass} text-xl sm:text-2xl`;
+          cell.dataset.row = r;
+          cell.dataset.col = c;
+          cell.onclick = () => selectCell(r, c);
+
+          if (val !== 0) {
+            cell.textContent = val;
+          } else if (state.notes[r][c].length > 0) {
+            const notesGrid = document.createElement('div');
+            notesGrid.className = 'notes-grid';
+            for (let n = 1; n <= 9; n++) {
+              const noteEl = document.createElement('span');
+              const hasNote = state.notes[r][c].includes(n);
+              noteEl.className = `note-num ${isSelected ? 'text-indigo-100' : (selVal === n ? 'text-indigo-700 font-bold' : 'text-slate-400')}`;
+              noteEl.textContent = hasNote ? n : '';
+              notesGrid.appendChild(noteEl);
+            }
+            cell.appendChild(notesGrid);
+          }
+
+          boardEl.appendChild(cell);
+        }
+      }
+    }
+
+    function renderNoteButton() {
+      const btn = document.getElementById('btn-note-mode');
+      const badge = document.getElementById('note-badge');
+      if (state.noteMode) {
+        btn.className = 'h-14 lg:h-9 relative flex flex-col lg:flex-row items-center justify-center gap-0.5 lg:gap-1.5 px-1 lg:px-2.5 rounded-lg bg-indigo-50 border border-indigo-500 text-indigo-700 text-xs font-semibold transition-colors';
+        badge.className = 'absolute top-0.5 right-0.5 lg:static text-[9px] font-bold px-1 py-0.5 rounded bg-indigo-600 text-white leading-tight';
+        badge.textContent = 'ON';
+      } else {
+        btn.className = 'h-14 lg:h-9 relative flex flex-col lg:flex-row items-center justify-center gap-0.5 lg:gap-1.5 px-1 lg:px-2.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition-colors';
+        badge.className = 'absolute top-0.5 right-0.5 lg:static text-[9px] font-bold px-1 py-0.5 rounded bg-slate-200 text-slate-600 leading-tight';
+        badge.textContent = 'OFF';
+      }
+    }
+
+    function renderNumpad() {
+      const pad = document.getElementById('numpad');
+      pad.innerHTML = '';
+
+      // 只計算「正確」填入的數量，避免錯誤但未衝突的數字讓按鍵誤顯示為「滿」
+      const correctCounts = Array(10).fill(0);
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          const v = state.board[r][c];
+          if (v >= 1 && v <= 9 && v === state.solution[r][c]) correctCounts[v]++;
+        }
+      }
+
+      for (let n = 1; n <= 9; n++) {
+        const remaining = 9 - correctCounts[n];
+        const isDone = remaining <= 0;
+        const btn = document.createElement('button');
+        btn.onclick = () => inputNumber(n);
+        btn.className = `flex flex-col items-center justify-center py-2.5 sm:py-2 min-h-[52px] rounded-lg border transition-all active:scale-95 ${
+          isDone
+            ? 'bg-slate-100 border-slate-200 text-slate-400'
+            : 'bg-white hover:bg-indigo-50 border-slate-200 hover:border-indigo-300 text-slate-800 hover:text-indigo-700 shadow-sm'
+        }`;
+        btn.innerHTML = `
+          <span class="text-xl sm:text-lg font-bold leading-none">${n}</span>
+          <span class="text-[10px] mt-0.5 font-medium ${isDone ? 'text-emerald-600' : 'text-slate-400'}">
+            ${isDone ? '滿' : `剩 ${Math.max(0, remaining)}`}
+          </span>
+        `;
+        pad.appendChild(btn);
+      }
+    }
+
+    /* =========================================================================
+       6. 鍵盤快捷鍵
+       ========================================================================= */
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('confirm-modal').classList.contains('hidden')) return;
+      if (!document.getElementById('victory-modal').classList.contains('hidden')) return;
+      if (state.isPaused) return;
+
+      const key = e.key;
+      if ((e.ctrlKey || e.metaKey) && key.toLowerCase() === 'z') {
+        e.preventDefault();
+        undo();
+      } else if (key >= '1' && key <= '9') {
+        e.preventDefault();
+        inputNumber(parseInt(key, 10));
+      } else if (key === 'Backspace' || key === 'Delete' || key === '0') {
+        e.preventDefault();
+        eraseCell();
+      } else if (key === 'n' || key === 'N') {
+        e.preventDefault();
+        toggleNoteMode();
+      } else if (key === 'ArrowUp') {
+        e.preventDefault();
+        selectCell((state.selected.r + 8) % 9, state.selected.c);
+      } else if (key === 'ArrowDown') {
+        e.preventDefault();
+        selectCell((state.selected.r + 1) % 9, state.selected.c);
+      } else if (key === 'ArrowLeft') {
+        e.preventDefault();
+        selectCell(state.selected.r, (state.selected.c + 8) % 9);
+      } else if (key === 'ArrowRight') {
+        e.preventDefault();
+        selectCell(state.selected.r, (state.selected.c + 1) % 9);
+      }
+    });
+
+    /* =========================================================================
+       7. 啟動程式
+       ========================================================================= */
+
+    // 切到其他分頁或手機切換 App 時自動暫停，避免計時器在背景累加
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && !state.isPaused && !state.isComplete && state.solution.length) {
+        state.isPaused = true;
+        document.getElementById('pause-overlay').classList.remove('hidden');
+        saveState();
+      }
+    });
+
+    // 註冊離線快取（僅在 https 網站上；不支援的環境自動略過）
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (loadState()) {
+        startTimer();
+        renderAll();
+      } else {
+        startNewGame('medium');
+      }
+    });
+  </script>
+</body>
+</html>
