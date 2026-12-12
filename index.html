@@ -789,6 +789,13 @@
       return !isValid(state.board, r, c, val);
     }
 
+    /** 玩家填入的數字與答案不符（不論是否與同列／同行／同宮衝突） */
+    function isWrongAt(r, c) {
+      const val = state.board[r][c];
+      if (val === 0 || state.initialBoard[r][c] !== 0) return false;
+      return val !== state.solution[r][c];
+    }
+
     function selectCell(r, c) {
       if (state.isPaused) return;
       state.selected = { r, c };
@@ -1142,7 +1149,7 @@
           const isSelected = r === selR && c === selC;
           const isRelated = r === selR || c === selC || (Math.floor(r / 3) === selBoxR && Math.floor(c / 3) === selBoxC);
           const isSameNum = selVal !== 0 && val === selVal;
-          const isConflict = hasConflictAt(r, c);
+          const isConflict = hasConflictAt(r, c) || isWrongAt(r, c);
           const isErrorChecked = state.errorHighlightCells.includes(`${r}-${c}`);
 
           let bgClass = 'bg-white';
