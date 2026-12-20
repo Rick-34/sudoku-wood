@@ -95,6 +95,25 @@
       font-weight: 500;
     }
   </style>
+  <style>
+    .wood-header { background:linear-gradient(115deg,#392216,#714529 62%,#56331c);box-shadow:0 4px 16px #4627112e }
+    #study { display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px }
+    #study button { font-size:13px;min-height:42px;font-weight:700;color:#245244;background:#e2edda;border-radius:10px;border:1px solid #bdd0ad }
+    #study #daily { background:#225848;color:#fff8e8;border-color:#225848 }
+    #study button:hover { filter:brightness(.95) }
+    #lesson:not(:empty) { padding:10px 12px;background:#f2ead7;border-left:4px solid #28604f;border-radius:8px;color:#51321d;font-size:14px;margin-bottom:10px }
+    #sudoku-board .sudoku-cell.bg-indigo-600 { background:#20594a;color:#fff }
+    #sudoku-board .sudoku-cell.bg-indigo-600 .note-num { color:white }
+    #sudoku-board .note-num { font-weight:600;color:#496050 }
+    #sudoku-board .sudoku-cell.text-indigo-600 { color:#12694b }
+    #sudoku-board .sudoku-cell.bg-white {background:#fffdf6}
+    #sudoku-board .sudoku-cell[class*="bg-indigo-50/"] {background:#e5efda}
+    #sudoku-board .sudoku-cell[class*="bg-indigo-200/"] {background:#bad6ad}
+    #sudoku-board .sudoku-cell.lesson-cell {box-shadow:inset 0 0 0 3px #ebb753}
+    #sudoku-board {box-shadow:0 0 0 5px #82552e,0 0 0 6px #462711,0 9px 20px #532c193b}
+    @media(max-width:540px){ main #numpad{gap:3px} main #numpad button{min-width:0} .wood-header>div{gap:4px} .wood-header h1{font-size:13px} }
+    @media(min-width:541px) and (max-width:1023px) and (max-height:760px){ main .sudoku-grid{max-width:340px;margin:auto} }
+  </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
@@ -199,6 +218,12 @@
       <div class="lg:col-span-5 flex flex-col gap-3 w-full max-w-[500px] mx-auto lg:max-w-none">
 
         <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm">
+          <div id="study">
+            <button id="daily" onclick="dailyGame()">每日挑戰</button>
+            <button id="smart" onclick="smartNotes()">智慧筆記</button>
+            <button id="teach" onclick="teach()">解題教學</button>
+          </div>
+          <div id="lesson" role="status"></div>
           <!-- 數字鍵盤 1-9 -->
           <div id="numpad" class="grid grid-cols-9 lg:grid-cols-3 gap-1.5 mb-3">
             <!-- JS 動態產生 1-9 -->
@@ -901,6 +926,12 @@
         return;
       }
       const last = state.history.pop();
+      if (last.beforeNotes) {
+        state.notes = last.beforeNotes;
+        saveState();
+        renderAll();
+        return;
+      }
       state.selected = { r: last.r, c: last.c };
       state.board[last.r][last.c] = last.prevVal;
       state.notes[last.r][last.c] = [...last.prevNotes];
@@ -921,6 +952,54 @@
       state.noteMode = !state.noteMode;
       renderNoteButton();
       saveState();
+    }
+
+    // 以裝置當地日曆日期決定每日題，沿用可分享的中等難度題號。
+    function dailySeed(date = new Date()) {
+      return (date.getFullYear()%100)*10000 + (date.getMonth()+1)*100 + date.getDate();
+    }
+    function dailyGame() {
+      acceptChallenge({difficulty:'medium', seed:dailySeed()});
+    }
+
+    function optionsAt(r,c) {
+      return state.board[r][c] ? [] : [1,2,3,4,5,6,7,8,9].filter(n=>isValid(state.board,r,c,n));
+    }
+    function smartNotes() {
+      if (state.isPaused || state.isComplete) return;
+      const notes = state.board.map((row,r)=>row.map((_,c)=>optionsAt(r,c)));
+      if (JSON.stringify(notes)===JSON.stringify(state.notes)) return showToast('候選數已是最新');
+      state.history.push({beforeNotes:state.notes});
+      state.notes = notes;
+      saveState();
+      renderAll();
+      document.getElementById('lesson').textContent='已按橫列、直行和九宮格重算所有候選數。按「復原」可還原舊筆記。';
+    }
+    function teach() {
+      if (state.isPaused || state.isComplete) return;
+      const panel = document.getElementById('lesson');
+      document.getElementById('toast').classList.replace('opacity-100','opacity-0');
+      const open = [];
+      const highlight = (r,c,reason) => {
+        selectCell(r,c);
+        document.querySelector('[data-row="'+r+'"][data-col="'+c+'"]').classList.add('lesson-cell');
+        panel.textContent = '第 '+(r+1)+' 橫列第 '+(c+1)+' 格 · '+reason;
+        panel.scrollIntoView({block:'nearest'});
+      };
+      for (let r=0;r<9;r++) for (let c=0;c<9;c++) {
+        if (!state.board[r][c]) open.push({r,c,opts:optionsAt(r,c)});
+        else if (state.board[r][c]!==state.solution[r][c]) return highlight(r,c,'這格填錯了，先修正再推理。');
+      }
+      const single=open.find(p=>p.opts.length===1);
+      if (single) return highlight(single.r,single.c,'唯一候選。排除同行、同列和同宮出現過的數字，只剩 '+single.opts[0]+'。');
+      for (const [name,key] of [['橫列',p=>p.r],['直行',p=>p.c],['九宮格',p=>Math.floor(p.r/3)*3+Math.floor(p.c/3)]]) {
+        for (let k=0;k<9;k++) for (let n=1;n<=9;n++) {
+          const places=open.filter(p=>key(p)===k && p.opts.includes(n));
+          if (places.length===1) return highlight(places[0].r,places[0].c,'隱性單數。這個'+name+'只有這一格能放 '+n+'，其餘空格都會衝突。');
+        }
+      }
+      const pair=open.sort((a,b)=>a.opts.length-b.opts.length)[0];
+      if (pair) highlight(pair.r,pair.c,'候選數為 '+pair.opts.join('、')+'。尚無單一候選，試著用智慧筆記找同一宮內重複的候選對。');
     }
 
     function giveHint() {
@@ -1102,6 +1181,8 @@
     }
 
     function renderHeader() {
+      const daily = state.seed === dailySeed() && state.difficulty === 'medium';
+      document.getElementById('daily').textContent = daily ? (state.isComplete ? '今日完成 ✓' : '今日挑戰中') : '每日挑戰';
       ['easy', 'medium', 'hard'].forEach(d => {
         const btn = document.getElementById(`diff-${d}`);
         if (state.difficulty === d) {
@@ -1129,6 +1210,7 @@
     function renderBoard() {
       const boardEl = document.getElementById('sudoku-board');
       boardEl.innerHTML = '';
+      document.getElementById('lesson').textContent = '';
 
       const { r: selR, c: selC } = state.selected;
       const selVal = state.board[selR][selC];
